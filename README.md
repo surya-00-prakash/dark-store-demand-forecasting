@@ -1,5 +1,7 @@
 # 🛵 Dark Store Demand Forecasting (Python, scikit-learn, Streamlit)
 
+**▶ [Try the live app](https://surya-dark-store-forecast.streamlit.app)**
+
 Forecasts for a quick-commerce dark store: **daily units per product** (stock planning) and **hourly orders** (picker staffing).
 Python, pandas, scikit-learn (HistGradientBoosting with Poisson loss), Streamlit.
 
