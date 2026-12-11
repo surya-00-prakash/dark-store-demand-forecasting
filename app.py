@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from forecast import forecast_daily, forecast_hourly  # noqa: E402
 
 # ---- page setup: title, banner and card styling ----
-st.set_page_config(page_title="Dark Store Demand Forecasting", page_icon="🛵", layout="wide")
+st.set_page_config(page_title="Dark Store Demand Forecasting | Surya Prakash", page_icon="🛵", layout="wide")
 st.markdown("""<style>
 .block-container{padding-top:3.5rem;max-width:1250px}
 .hero{background:linear-gradient(120deg,#0f766e,#14b8a6);color:#fff;padding:18px 24px;border-radius:14px;margin-bottom:14px}
