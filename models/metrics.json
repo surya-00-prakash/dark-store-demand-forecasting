@@ -1,0 +1,65 @@
+{
+ "top": [
+  "bed_bath_table",
+  "health_beauty",
+  "sports_leisure",
+  "computers_accessories",
+  "furniture_decor",
+  "housewares",
+  "watches_gifts",
+  "telephony",
+  "auto",
+  "toys"
+ ],
+ "results": {
+  "Same weekday last week (naive)": 0.365,
+  "Average of last 4 weeks, same weekday": 0.315,
+  "Gradient boosting (Poisson)": 0.312
+ },
+ "per_cat": {
+  "auto": [
+   0.385,
+   0.335
+  ],
+  "bed_bath_table": [
+   0.365,
+   0.295
+  ],
+  "computers_accessories": [
+   0.342,
+   0.292
+  ],
+  "furniture_decor": [
+   0.434,
+   0.304
+  ],
+  "health_beauty": [
+   0.33,
+   0.319
+  ],
+  "housewares": [
+   0.333,
+   0.35
+  ],
+  "sports_leisure": [
+   0.353,
+   0.275
+  ],
+  "telephony": [
+   0.453,
+   0.405
+  ],
+  "toys": [
+   0.405,
+   0.294
+  ],
+  "watches_gifts": [
+   0.366,
+   0.281
+  ]
+ },
+ "n_orders": 96983,
+ "start": "2017-01-05",
+ "end": "2018-08-20",
+ "test_days": 70
+}

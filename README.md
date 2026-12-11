@@ -1,44 +1,30 @@
-# 🛵 Dark Store Demand Forecasting (Python, scikit-learn, Streamlit)
+# 📈 Marketplace Demand Forecasting (real Olist data)
 
-**▶ [Try the live app](https://surya-dark-store-forecast.streamlit.app)**
+**▶ [Try the live app](https://surya-dark-store-forecast.streamlit.app)** · by Surya Prakash
 
-Forecasts for a quick-commerce dark store: **daily units per product** (stock planning) and **hourly orders** (picker staffing).
-Python, pandas, scikit-learn (HistGradientBoosting with Poisson loss), Streamlit.
+Forecasts daily orders for the 10 biggest product categories 7 days ahead and shows the hourly order pattern for staffing. Built on **real data**: about 97,000 orders from Olist, a Brazilian online marketplace (Jan 2017 - Aug 2018, CC BY-NC-SA 4.0). Python, pandas, scikit-learn (HistGradientBoosting with Poisson loss), Streamlit. The raw CSVs are not stored here (see `data/raw/README.md`).
 
-> **Data is simulated** (`src/generate_data.py`): 6 stores, 12 products, 2 years, about 105,000 hourly rows and 52,000 daily product rows. It includes weekday and hour patterns, rain, festivals, paydays, temperature, promotions and stock-outs. Replace the CSVs in `data/` with real sales (same columns) to get real forecasts.
+## Results (last 70 days held out)
+| Method | Error (WAPE) |
+|---|---|
+| Same weekday last week | 36.5% |
+| Average of last 4 same weekdays | 31.5% |
+| **Gradient boosting (Poisson)** | **31.2%** |
 
-## Method
-- **No data leakage:** every lag feature is at least 7 days old, so the next 7 days are forecast in one step with only known data. Features: same weekday in the last 4 weeks, 7 and 28 day rolling averages, weekday, month, payday, rain, temperature, festival, promo and price.
-- **Time-ordered test:** the last 56 days are held out, never a random split. Stock-out days are left out of training and out of the lag features, because their sales were cut by empty shelves, not by demand.
-- **Stock suggestion:** forecast for the cover days + safety stock (z x forecast error of that product x sqrt of cover days) minus current stock.
-- **Staffing:** pickers needed per hour = forecast orders / orders one picker packs per hour.
+The model beats "copy last week" by about 15% but is only level with a simple 4-week average. Per-category daily counts are small (a few orders a day), which makes them noisy. I report that honestly instead of hiding the simple baseline.
 
-## Results (WAPE = total absolute error / total sales, lower is better)
-| Forecast | Model | Average of last 4 same weekdays | Same day last week |
-|---|---|---|---|
-| Daily units per product | **9.5%** | 15.2% | 18.5% |
-| Hourly orders per store | **11.5%** | 13.5% | 16.9% |
+## How it avoids cheating
+Every feature uses data at least 7 days before the day being predicted (lags of 7, 14, 21 days and rolling means), so a 7-day forecast needs no guessed inputs. The test set is the last 70 days, never used to fit. Black Friday 2017, the biggest spike in the data, is a feature.
 
-Daily total orders per store are within **4.6%**. Part of the remaining error is random noise that no model can remove.
+## Limits
+- Only about 20 months of data, so seasonality is learned from one year.
+- Olist is a marketplace, not a single dark store. I use the same method (7-day demand and hourly staffing) on real data.
+- Forecasts are for the week after the data ends (late Aug 2018), a demo of the method.
 
 ## Run it
 ```bash
 pip install -r requirements.txt
-python src/generate_data.py   # simulated data
-python src/train.py           # trains both models, saves models/forecast_models.joblib
+# download the Olist CSVs into data/raw/ (see data/raw/README.md)
+python src/build.py
 streamlit run app.py
-```
-The data and model files are not stored in git. If they are missing, the app creates them on first start (about 15 seconds).
-
-In **VS Code**: File > Open Folder, open a terminal and run the commands above.
-
-## Structure
-```
-app.py               Streamlit app: stock, staffing, accuracy
-src/common.py        stores, products, seasonality helpers
-src/generate_data.py simulated data
-src/features.py      lag and rolling features
-src/train.py         trains and evaluates both models
-src/forecast.py      next-7-days forecast used by the app
-reports/             metrics.json, forecast_check.png
 ```
